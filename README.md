@@ -1,27 +1,153 @@
-# FreelancerAdminDashboard
+# NovaAdmin – Modern Angular Admin Dashboard
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+A modern, responsive admin dashboard built with Angular 18, TypeScript, SCSS and Bootstrap. NovaAdmin provides an intuitive interface for managing users, subscriptions and business analytics.
 
-## Development server
+## 🌐 Live Demo
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+**[View NovaAdmin Live](https://nova-admin-dashboard-4sp0.netlify.app/)**
 
-## Code scaffolding
+## 📸 Project Screenshots
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
 
-## Build
+### User Management
+![Users](screenshots/users.png)
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Subscription Management
+![Subscriptions](screenshots/subscriptions.png)
 
-## Running unit tests
+### Login
+![Login](screenshots/login.png)
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## ✨ Key Features
 
-## Running end-to-end tests
+### Dashboard
+- Business analytics overview
+- Summary cards and statistics
+- Interactive charts and data visualization
+- Responsive dashboard layout
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### User Management
+- View and manage users
+- Add new users
+- Edit user information
+- Delete users
+- Search and filter functionality
+- Pagination
 
-## Further help
+### Subscription Management
+- Manage customer subscriptions
+- Basic, Pro and Enterprise plans
+- Monthly and yearly billing cycles
+- Subscription status management
+- Add, edit and cancel subscriptions
+- Estimated monthly recurring revenue (MRR)
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Authentication
+- Login and logout functionality
+- Demo authentication
+- Remember me functionality
+- Route guards for protected pages
+
+### Responsive Design
+- Desktop, tablet and mobile layouts
+- Responsive sidebar navigation
+- Clean and modern user interface
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Angular 18 | Frontend framework |
+| TypeScript | Application logic |
+| HTML5 | Structure |
+| SCSS | Styling |
+| Bootstrap 5 | UI components and layout |
+| Bootstrap Icons | Icons |
+| Chart.js | Analytics charts |
+| RxJS | Reactive state management |
+| Angular Router | Application navigation |
+| Netlify | Deployment |
+| GitHub | Version control |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Angular CLI
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/uddeshwadibhasme/nova-admin-dashboard.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd nova-admin-dashboard
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+ng serve
+```
+
+Open your browser:
+
+```text
+http://localhost:4200
+```
+
+### Production Build
+
+To generate a production build:
+
+```bash
+npm run build
+```
+
+## 🔐 Demo Login
+
+Use the following credentials to explore the demo application:
+
+- **Email:** admin@novaadmin.com
+- **Password:** Admin@123
+
+**Note:** This project uses frontend demo authentication and mock in-memory data. It is intended for portfolio demonstration and does not provide production-grade authentication, backend persistence or payment processing. Do not use these credentials for any other service.
+
+## 📁 Project Modules
+
+- Dashboard
+- User Management
+- Subscription Management
+- Reports
+- Settings
+- Login
+
+## 👨‍💻 Developer
+
+**Frontend Developer | Angular & React**
+
+Interested in building responsive web applications, admin dashboards, reusable UI components and API-driven frontend solutions.
+
+## 🔗 Project Links
+
+- **Live Demo:** https://nova-admin-dashboard-4sp0.netlify.app/
+- **GitHub Repository:** https://github.com/uddeshwadibhasme/nova-admin-dashboard
+
+---
+
+*NovaAdmin – A frontend portfolio project demonstrating modern Angular development and responsive admin dashboard design.*
