@@ -1,0 +1,56 @@
+<header class="top-header">
+
+  <div class="header-left">
+
+    <button type="button" class="menu-toggle" aria-label="Toggle navigation" (click)="toggleMenu()">
+
+      <i class="bi bi-list"></i>
+
+    </button>
+
+    <div class="breadcrumb">
+      <span>Pages</span>
+      <i class="bi bi-chevron-right"></i>
+      <strong>{{ currentPage }}</strong>
+    </div>
+
+  </div>
+
+  <div class="header-right">
+
+    <div class="header-date">
+      <i class="bi bi-calendar3"></i>
+      <span>{{ currentDate | date:'dd MMM yyyy' }}</span>
+    </div>
+
+    <button type="button" class="header-icon" aria-label="Notifications">
+
+      <i class="bi bi-bell"></i>
+      <span class="notification-dot"></span>
+
+    </button>
+
+    <div class="header-divider"></div>
+
+    <div class="profile-section">
+
+      <div class="profile-avatar">
+        AD
+      </div>
+
+      <div class="profile-details">
+        <strong>Admin User</strong>
+        <span>Administrator</span>
+      </div>
+
+      <button type="button" class="logout-button" aria-label="Logout" title="Logout" (click)="logout()">
+
+        <i class="bi bi-box-arrow-right"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</header>

@@ -1,0 +1,276 @@
+<div class="users-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div>
+            <h2>User Management</h2>
+            <p>Manage your users, roles and account status.</p>
+        </div>
+
+        <button class="btn-add-user" type="button" (click)="openAddModal()">
+            <i class="bi bi-plus-lg"></i>
+            Add New User
+        </button>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <div class="summary-icon total">
+                <i class="bi bi-people"></i>
+            </div>
+            <div>
+                <span>Total Users</span>
+                <h3>{{ users.length }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon active">
+                <i class="bi bi-person-check"></i>
+            </div>
+            <div>
+                <span>Active Users</span>
+                <h3>{{ activeUsers }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon inactive">
+                <i class="bi bi-person-x"></i>
+            </div>
+            <div>
+                <span>Inactive Users</span>
+                <h3>{{ inactiveUsers }}</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon pending">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div>
+                <span>Pending Users</span>
+                <h3>{{ pendingUsers }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- USERS TABLE CARD -->
+    <div class="users-card">
+
+        <div class="table-card-header">
+            <div>
+                <h3>All Users</h3>
+                <p>View and manage all registered users.</p>
+            </div>
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="table-toolbar">
+
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Search by name or email..." [(ngModel)]="searchText"
+                    (ngModelChange)="onSearchChange()">
+            </div>
+
+            <div class="filter-box">
+                <i class="bi bi-funnel"></i>
+                <select [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange()">
+                    <option value="All">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+            <table class="users-table">
+
+                <thead>
+                    <tr>
+                        <th>USER</th>
+                        <th>ROLE</th>
+                        <th>STATUS</th>
+                        <th>REGISTERED DATE</th>
+                        <th class="text-end">ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let user of paginatedUsers">
+
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar">
+                                    {{ user.name.charAt(0).toUpperCase() }}
+                                </div>
+
+                                <div>
+                                    <strong>{{ user.name }}</strong>
+                                    <span>{{ user.email }}</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="role-badge" [ngClass]="user.role.toLowerCase()">
+                                {{ user.role }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status-badge" [ngClass]="user.status.toLowerCase()">
+                                <span class="status-dot"></span>
+                                {{ user.status }}
+                            </span>
+                        </td>
+
+                        <td>{{ user.registeredDate | date:'dd MMM yyyy' }}</td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <button type="button" class="action-btn edit" title="Edit user"
+                                    (click)="openEditModal(user)">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+
+                                <button type="button" class="action-btn delete" title="Delete user"
+                                    (click)="deleteUser(user)">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <tr *ngIf="filteredUsers.length === 0">
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <i class="bi bi-people"></i>
+                                <h4>No users found</h4>
+                                <p>Try changing your search or filter.</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination-wrapper" *ngIf="filteredUsers.length > 0">
+
+            <span class="pagination-info">
+                Showing {{ startRecord }}–{{ endRecord }}
+                of {{ filteredUsers.length }} users
+            </span>
+
+            <div class="pagination-controls">
+
+                <button type="button" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <button type="button" *ngFor="let page of pageNumbers" [class.active]="currentPage === page"
+                    (click)="changePage(page)">
+                    {{ page }}
+                </button>
+
+                <button type="button" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ADD / EDIT USER MODAL -->
+    <div class="modal-overlay" *ngIf="isModalOpen" (click)="closeModal()">
+
+        <div class="user-modal" (click)="$event.stopPropagation()">
+
+            <div class="modal-header">
+                <div>
+                    <h3>{{ isEditing ? 'Edit User' : 'Add New User' }}</h3>
+                    <p>
+                        {{ isEditing ? 'Update user information.' : 'Enter details to create a new user.' }}
+                    </p>
+                </div>
+
+                <button type="button" class="modal-close" (click)="closeModal()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <form #userForm="ngForm" (ngSubmit)="saveUser()">
+
+                <div class="form-group">
+                    <label for="userName">Full Name</label>
+                    <input id="userName" type="text" name="name" [(ngModel)]="formUser.name"
+                        placeholder="Enter full name" required minlength="2" #nameField="ngModel">
+
+                    <small class="field-error" *ngIf="nameField.invalid && nameField.touched">
+                        Please enter a name with at least 2 characters.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="userEmail">Email Address</label>
+                    <input id="userEmail" type="email" name="email" [(ngModel)]="formUser.email"
+                        placeholder="Enter email address" required email #emailField="ngModel">
+
+                    <small class="field-error" *ngIf="emailField.invalid && emailField.touched">
+                        Please enter a valid email address.
+                    </small>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="userRole">Role</label>
+                        <select id="userRole" name="role" [(ngModel)]="formUser.role" required>
+                            <option value="Admin">Admin</option>
+                            <option value="Editor">Editor</option>
+                            <option value="User">User</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userStatus">Status</label>
+                        <select id="userStatus" name="status" [(ngModel)]="formUser.status" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" (click)="closeModal()">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn-save" [disabled]="userForm.invalid">
+                        <i class="bi bi-check-lg"></i>
+                        {{ isEditing ? 'Update User' : 'Create User' }}
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

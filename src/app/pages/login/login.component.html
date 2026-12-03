@@ -1,0 +1,124 @@
+<div class="login-page">
+
+  <div class="login-container">
+
+    <!-- BRAND SECTION -->
+    <div class="brand-section">
+      <div class="brand-logo">
+        <i class="bi bi-grid-1x2-fill"></i>
+      </div>
+
+      <h1>Nova<span>Admin</span></h1>
+      <p>Smart management. Better decisions.</p>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="login-card">
+
+      <div class="login-heading">
+        <h2>Welcome back</h2>
+        <p>Enter your credentials to access your dashboard.</p>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        <i class="bi bi-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="login()" #loginForm="ngForm">
+
+        <!-- EMAIL -->
+        <div class="form-group">
+          <label for="email">Email address</label>
+
+          <div class="input-wrapper">
+            <i class="bi bi-envelope"></i>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="admin@novaadmin.com"
+              autocomplete="username"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <div class="input-wrapper">
+            <i class="bi bi-lock"></i>
+
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+
+              <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- REMEMBER ME -->
+        <div class="login-options">
+          <label class="remember-option">
+            <input
+              type="checkbox"
+              name="rememberMe"
+              [(ngModel)]="rememberMe"
+            />
+            <span>Remember me</span>
+          </label>
+        </div>
+
+        <!-- SUBMIT -->
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="isSubmitting">
+
+          <span *ngIf="!isSubmitting">
+            Sign in <i class="bi bi-arrow-right"></i>
+          </span>
+
+          <span *ngIf="isSubmitting">
+            Signing in...
+          </span>
+        </button>
+
+      </form>
+
+      <div class="demo-credentials">
+        <div class="demo-title">
+          <i class="bi bi-info-circle"></i>
+          Demo credentials
+        </div>
+
+        <p><strong>Email:</strong> admin&#64;novaadmin.com</p>
+        <p><strong>Password:</strong> Admin&#64;123</p>
+      </div>
+
+    </div>
+
+    <div class="login-footer">
+      © 2026 NovaAdmin. All rights reserved.
+    </div>
+
+  </div>
+
+</div>

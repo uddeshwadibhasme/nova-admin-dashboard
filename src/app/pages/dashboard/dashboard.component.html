@@ -1,0 +1,138 @@
+
+<div class="dashboard-page">
+
+  <div class="page-heading">
+    <div>
+      <h2>Dashboard Overview</h2>
+      <p>Welcome back! Here's what's happening with your business today.</p>
+    </div>
+
+    <button class="btn btn-primary-custom" type="button">
+      <i class="bi bi-download me-2"></i>
+      Download Report
+    </button>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-top">
+        <div class="stat-icon">
+          <i class="bi" [ngClass]="stat.icon"></i>
+        </div>
+        <span class="stat-change" [class.negative]="stat.trend === 'down'">
+          <i class="bi"
+             [ngClass]="stat.trend === 'up' ? 'bi-arrow-up-right' : 'bi-arrow-down-right'">
+          </i>
+          {{ stat.change }}
+        </span>
+      </div>
+
+      <p class="stat-title">{{ stat.title }}</p>
+      <h3>{{ stat.value }}</h3>
+      <span class="stat-description">{{ stat.description }}</span>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-grid">
+
+    <section class="dashboard-card revenue-card">
+      <div class="card-heading">
+        <div>
+          <h5>Revenue Analytics</h5>
+          <p>Monthly revenue performance</p>
+        </div>
+        <span class="chart-period">This year</span>
+      </div>
+
+      <div class="chart-container">
+        <canvas #revenueCanvas></canvas>
+      </div>
+    </section>
+
+    <section class="dashboard-card users-card">
+      <div class="card-heading">
+        <div>
+          <h5>User Growth</h5>
+          <p>New users per month</p>
+        </div>
+        <span class="chart-period">2026</span>
+      </div>
+
+      <div class="chart-container">
+        <canvas #usersCanvas></canvas>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- BOTTOM SECTION -->
+  <div class="bottom-grid">
+
+    <section class="dashboard-card transactions-card">
+      <div class="card-heading">
+        <div>
+          <h5>Recent Transactions</h5>
+          <p>Latest customer payments</p>
+        </div>
+        <a routerLink="/subscriptions" class="view-all">View all</a>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle transaction-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let transaction of transactions">
+              <td>
+                <div class="customer-name">{{ transaction.customer }}</div>
+                <div class="customer-email">{{ transaction.email }}</div>
+              </td>
+              <td>{{ transaction.date }}</td>
+              <td class="amount">{{ transaction.amount }}</td>
+              <td>
+                <span class="status-badge"
+                      [ngClass]="transaction.status.toLowerCase()">
+                  {{ transaction.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dashboard-card activity-card">
+      <div class="card-heading">
+        <div>
+          <h5>Recent Activity</h5>
+          <p>Latest updates from your platform</p>
+        </div>
+      </div>
+
+      <div class="activity-list">
+        <div class="activity-item" *ngFor="let activity of activities">
+          <div class="activity-icon">
+            <i class="bi" [ngClass]="activity.icon"></i>
+          </div>
+
+          <div class="activity-content">
+            <h6>{{ activity.title }}</h6>
+            <p>{{ activity.description }}</p>
+            <span>{{ activity.time }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</div>

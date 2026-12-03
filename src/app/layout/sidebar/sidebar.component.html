@@ -1,0 +1,57 @@
+<aside class="sidebar" [class.mobile-open]="isOpen">
+
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <i class="bi bi-layers-fill"></i>
+    </div>
+
+    <div class="brand-details">
+      <h3>NovaAdmin</h3>
+      <span>Management Portal</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <span class="section-label">MAIN MENU</span>
+
+    <nav class="sidebar-navigation">
+
+      @for (item of menuItems; track item.route) {
+      <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        class="sidebar-link">
+
+        <i [class]="'bi ' + item.icon"></i>
+
+        <span>{{ item.label }}</span>
+
+        @if (item.route === '/dashboard') {
+        <span class="menu-indicator"></span>
+        }
+
+      </a>
+      }
+
+    </nav>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="support-card">
+      <div class="support-icon">
+        <i class="bi bi-headset"></i>
+      </div>
+
+      <h6>Need assistance?</h6>
+      <p>Our support team is here to help.</p>
+
+      <a href="mailto:support@example.com">
+        Contact Support
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <i class="bi bi-shield-check"></i>
+      <span>NovaAdmin v1.0.0</span>
+    </div>
+  </div>
+
+</aside>
